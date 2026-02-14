@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salon de Coiffure — Maison Élégance</title>
+  <meta name="description" content="Salon de coiffure : coupes, couleurs, brushing, soins. Réservation en ligne et contact." />
+
+  <style>
+    :root{
+      --bg: #0f1216;
+      --card: #151a21;
+      --text: #eef2f6;
+      --muted: #b8c2cf;
+      --accent: #c9a76a;
+      --accent2:#7bd3c6;
+      --border: rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 500px at 20% -10%, rgba(201,167,106,.18), transparent 60%),
+                  radial-gradient(900px 500px at 110% 10%, rgba(123,211,198,.15), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width:100%; display:block; }
+
+    .container{ max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+    /* Header */
+    header{
+      position: sticky; top:0; z-index:50;
+      backdrop-filter: blur(12px);
+      background: rgba(15,18,22,.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight: 700;
+      letter-spacing: .4px;
+    }
+    .logo{
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(201,167,106,.95), rgba(123,211,198,.85));
+      box-shadow: 0 10px 30px rgba(201,167,106,.15);
+    }
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap: 14px; flex-wrap: wrap;
+      align-items:center;
+    }
+    nav a{
+      padding: 10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+    }
+    nav a:hover{ background: rgba(255,255,255,.06); color: var(--text); }
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(201,167,106,.95), rgba(201,167,106,.65));
+      border-color: rgba(201,167,106,.45);
+      color: #17130a;
+      font-weight: 700;
+    }
+    .btn-primary:hover{ background: linear-gradient(135deg, rgba(201,167,106,1), rgba(201,167,106,.72)); }
+
+    /* Hero */
+    .hero{
+      padding: 54px 0 30px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      overflow:hidden;
+      position: relative;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute; inset:-120px -120px auto auto;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle at 30% 30%, rgba(123,211,198,.25), transparent 55%),
+                  radial-gradient(circle at 60% 50%, rgba(201,167,106,.22), transparent 55%);
+      transform: rotate(18deg);
+      pointer-events:none;
+    }
+    .kicker{
+      color: var(--accent2);
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    h1{
+      margin: 10px 0 10px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 60ch;
+    }
+    .hero-actions{ display:flex; gap:10px; flex-wrap: wrap; }
+    .badges{
+      margin-top: 16px;
+      display:flex; gap:10px; flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .badge{
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.03);
+      padding: 8px 10px;
+      border-radius: 999px;
+    }
+
+    /* Side info */
+    .side{
+      display:grid; gap: 12px;
+    }
+    .info{
+      background: rgba(21,26,33,.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .info h3{ margin:0 0 8px; font-size: 16px; }
+    .info p{ margin:0; color: var(--muted); font-size: 14px; }
+    .info .row{
+      display:flex; justify-content:space-between; gap:10px;
+      padding: 10px 0;
+      border-top: 1px dashed rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .info .row:first-of-type{ border-top: 0; padding-top: 0; }
+    .pill{
+      color:#0b0c0f;
+      background: rgba(123,211,198,.9);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* Sections */
+    section{ padding: 24px 0; }
+    .section-title{
+      display:flex; justify-content:space-between; align-items:baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{
+      margin: 0;
+      font-size: 22px;
+    }
+    .section-title span{
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .card{
+      background: rgba(21,26,33,.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h3{ margin: 0 0 8px; font-size: 16px; }
+    .card p{ margin: 0; color: var(--muted); font-size: 14px; }
+    .price{
+      margin-top: 12px;
+      display:flex; justify-content:space-between; align-items:center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .price strong{ color: var(--text); }
+
+    /* Gallery */
+    .gallery{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+    .shot{
+      aspect-ratio: 4 / 3;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background:
+        radial-gradient(120px 120px at 20% 20%, rgba(201,167,106,.18), transparent 60%),
+        radial-gradient(140px 140px at 80% 30%, rgba(123,211,198,.14), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      box-shadow: 0 10px 35px rgba(0,0,0,.25);
+    }
+
+    /* Contact */
+    .contact{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    form{ display:grid; gap: 10px; }
+    label{ font-size: 13px; color: var(--muted); }
+    input, textarea, select{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(15,18,22,.6);
+      color: var(--text);
+      outline: none;
+    }
+    textarea{ min-height: 110px; resize: vertical; }
+    input:focus, textarea:focus, select:focus{
+      border-color: rgba(201,167,106,.55);
+      box-shadow: 0 0 0 4px rgba(201,167,106,.12);
+    }
+    .note{
+      color: var(--muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    /* Footer */
+    footer{
+      padding: 24px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .footer-grid{
+      display:flex; justify-content:space-between; gap: 12px; flex-wrap: wrap;
+      align-items:center;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .grid-3{ grid-template-columns: 1fr; }
+      .gallery{ grid-template-columns: 1fr 1fr; }
+      .contact{ grid-template-columns: 1fr; }
+      nav ul{ display:none; } /* simple: on masque le menu sur mobile */
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="Nom du salon">
+          <div class="logo" aria-hidden="true"></div>
+          <div>Maison Élégance</div>
+        </div>
+
+        <nav aria-label="Navigation">
+          <ul>
+            <li><a href="#services">Prestations</a></li>
+            <li><a href="#galerie">Galerie</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="cta">
+          <a class="btn" href="tel:+33000000000" aria-label="Appeler le salon">📞 Appeler</a>
+          <a class="btn btn-primary" href="#contact">Prendre RDV</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <div class="kicker">Salon de coiffure • Femme • Homme • Enfant</div>
+            <h1>Coupe, couleur, soin : un rendu net, moderne et durable.</h1>
+            <p class="lead">
+              Une expérience premium : diagnostic rapide, conseils adaptés, et finitions soignées.
+              Réservation simple, horaires clairs, et une équipe à l’écoute.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Réserver maintenant</a>
+              <a class="btn" href="#services">Voir les prestations</a>
+            </div>
+
+            <div class="badges" aria-label="Points forts">
+              <div class="badge">✅ Diagnostic & conseils</div>
+              <div class="badge">✅ Hygiène & matériel pro</div>
+              <div class="badge">✅ Produits salon</div>
+              <div class="badge">✅ Paiement CB/espèces</div>
+            </div>
+          </div>
+
+          <div class="side">
+            <div class="info">
+              <h3>Horaires</h3>
+              <div class="row"><span>Lun–Ven</span><strong>09:00–19:00</strong></div>
+              <div class="row"><span>Samedi</span><strong>09:00–18:00</strong></div>
+              <div class="row"><span>Dimanche</span><strong>Fermé</strong></div>
+            </div>
+
+            <div class="info">
+              <h3>Adresse</h3>
+              <p>12 Rue Exemple, 75000 Paris</p>
+              <div class="row">
+                <span>Réservation</span>
+                <span class="pill">Rapide</span>
+              </div>
+              <p class="note" style="margin-top:10px;">
+                Astuce : remplace le numéro et l’adresse par les tiens.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Prestations</h2>
+          <span>Exemples de tarifs (à adapter)</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Coupe + Brushing</h3>
+            <p>Diagnostic, coupe, coiffage. Finition au choix.</p>
+            <div class="price"><span>À partir de</span><strong>35 €</strong></div>
+          </article>
+
+          <article class="card">
+            <h3>Coloration</h3>
+            <p>Couleur racines / complète. Conseil nuance & entretien.</p>
+            <div class="price"><span>À partir de</span><strong>55 €</strong></div>
+          </article>
+
+          <article class="card">
+            <h3>Soin profond</h3>
+            <p>Hydratation, réparation, brillance. Idéal après couleur.</p>
+            <div class="price"><span>À partir de</span><strong>20 €</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIE -->
+    <section id="galerie">
+      <div class="container">
+        <div class="section-title">
+          <h2>Galerie</h2>
+          <span>Ajoute tes photos plus tard</span>
+        </div>
+
+        <div class="gallery" aria-label="Galerie d’images">
+          <div class="shot" title="Photo 1 (placeholder)"></div>
+          <div class="shot" title="Photo 2 (placeholder)"></div>
+          <div class="shot" title="Photo 3 (placeholder)"></div>
+          <div class="shot" title="Photo 4 (placeholder)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS -->
+    <section id="avis">
+      <div class="container">
+        <div class="section-title">
+          <h2>Avis clients</h2>
+          <span>Exemples (à remplacer)</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>“Super accueil”</h3>
+            <p>Coupe parfaite, conseils simples et efficaces. Je reviens !</p>
+            <div class="price"><span>— Camille</span><strong>★★★★★</strong></div>
+          </article>
+
+          <article class="card">
+            <h3>“Couleur au top”</h3>
+            <p>Rendu naturel, brillance incroyable. Très pro.</p>
+            <div class="price"><span>— Nadia</span><strong>★★★★★</strong></div>
+          </article>
+
+          <article class="card">
+            <h3>“Rapide et propre”</h3>
+            <p>Prise en charge rapide, finition nickel, salon agréable.</p>
+            <div class="price"><span>— Thomas</span><strong>★★★★★</strong></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT / RDV -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-title">
+          <h2>Prendre rendez-vous</h2>
+          <span>Formulaire simple (exemple)</span>
+        </div>
+
+        <div class="contact">
+          <div class="card">
+            <h3>Informations</h3>
+            <p style="color:var(--muted); margin-top:8px;">
+              Téléphone : <a href="tel:+33000000000">+33 0 00 00 00 00</a><br/>
+              Email : <a href="mailto:contact@maison-elegance.fr">contact@maison-elegance.fr</a><br/>
+              Adresse : 12 Rue Exemple, 75000 Paris
+            </p>
+            <p class="note" style="margin-top:12px;">
+              Pour une vraie réservation, tu peux relier ce formulaire à un outil (Calendly, Planity, etc.)
+              ou le connecter à un backend.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>Demande de RDV</h3>
+            <form onsubmit="return handleSubmit(event)">
+              <div>
+                <label for="name">Nom</label>
+                <input id="name" name="name" placeholder="Votre nom" required />
+              </div>
+
+              <div>
+                <label for="phone">Téléphone</label>
+                <input id="phone" name="phone" placeholder="06 00 00 00 00" required />
+              </div>
+
+              <div>
+                <label for="service">Prestation</label>
+                <select id="service" name="service" required>
+                  <option value="">Choisir…</option>
+                  <option>Coupe + Brushing</option>
+                  <option>Coloration</option>
+                  <option>Soin profond</option>
+                  <option>Barbe / Homme</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="date">Date souhaitée</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+
+              <div>
+                <label for="msg">Message</label>
+                <textarea id="msg" name="msg" placeholder="Détails (longueur de cheveux, technique, etc.)"></textarea>
+              </div>
+
+              <button class="btn btn-primary" type="submit">Envoyer la demande</button>
+              <p id="formStatus" class="note" aria-live="polite" style="margin-top:6px;"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>© <span id="year"></span> Maison Élégance — Tous droits réservés.</div>
+        <div>
+          <a href="#services">Prestations</a> ·
+          <a href="#contact">Contact</a> ·
+          <a href="#" onclick="alert('Ajoute ici tes mentions légales.')">Mentions légales</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Année automatique
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Démo : on ne fait pas d'envoi réel, juste un message de confirmation.
+    function handleSubmit(event){
+      event.preventDefault();
+      const status = document.getElementById("formStatus");
+      status.textContent = "Demande envoyée (démo). Remplace ce script par un vrai envoi (email / API).";
+      event.target.reset();
+      return false;
+    }
+  </script>
+</body>
+</html>
